@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: hsl(168, 100%, 50%);
+  --primary-dark: hsl(168, 100%, 40%);
+  --background: hsl(204, 94%, 8%);
+  --background-secondary: hsl(204, 94%, 12%);
+  --background-tertiary: hsl(204, 80%, 16%);
+  --text-primary: hsl(0, 0%, 95%);
+  --text-secondary: hsl(0, 0%, 70%);
+  --text-muted: hsl(0, 0%, 50%);
+  --accent: hsl(280, 80%, 60%);
+  --accent-secondary: hsl(200, 80%, 60%);
+  --border: hsla(168, 100%, 50%, 0.3);
+  --glass-bg: rgba(1, 22, 39, 0.7);
+  --glass-border: rgba(15, 255, 193, 0.2);
+  --glow: 0 0 20px hsla(168, 100%, 50%, 0.5);
+  --glow-strong: 0 0 30px hsla(168, 100%, 50%, 0.8);
+  
+  --foreground: var(--text-primary);
+  --card: var(--glass-bg);
+  --card-foreground: var(--text-primary);
+  --popover: var(--background-secondary);
+  --popover-foreground: var(--text-primary);
+  --primary-foreground: var(--background);
+  --secondary: var(--background-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--background-secondary);
+  --muted-foreground: var(--text-secondary);
+  --destructive: hsl(356, 90.6%, 54.3%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --input: var(--background-tertiary);
+  --ring: var(--primary);
+  --radius: 1rem;
+}
+
+.light-theme {
+  --background: hsl(0, 0%, 98%);
+  --background-secondary: hsl(0, 0%, 95%);
+  --background-tertiary: hsl(0, 0%, 92%);
+  --text-primary: hsl(0, 0%, 10%);
+  --text-secondary: hsl(0, 0%, 30%);
+  --text-muted: hsl(0, 0%, 50%);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(15, 255, 193, 0.3);
+  --border: hsla(168, 100%, 40%, 0.3);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+  
+  .glass-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+    transform: translateY(-5px);
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--background);
+    box-shadow: var(--glow);
+  }
+  
+  .btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: var(--glow-strong);
+  }
+  
+  .stats-card {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 16px;
+    color: var(--background);
+    box-shadow: var(--glow);
+  }
+  
+  .filter-btn {
+    padding: 0.625rem 1.25rem;
+    background: var(--background-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  .filter-btn.active {
+    background: var(--primary);
+    color: var(--background);
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+  }
+  
+  .tag {
+    padding: 0.25rem 0.75rem;
+    background: var(--background-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    color: var(--primary);
+  }
+  
+  .xp-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--background-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px var(--primary);
+  }
+  
+  .status-badge {
+    padding: 0.375rem 0.875rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+  
+  .status-pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid #ffc107;
+  }
+  
+  .status-ongoing {
+    background: rgba(15, 255, 193, 0.2);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+  
+  .status-completed {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    border: 1px solid #4caf50;
+  }
+}
+
+/* Animations */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes rotateGlobe {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes micPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes emergencyPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 68, 68, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(255, 68, 68, 1); }
+}
+
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--background) 0%, var(--background-secondary) 50%, var(--background) 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+}
+
+.globe {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: var(--glow-strong);
+  animation: rotateGlobe 10s linear infinite;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.globe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.ticker-content {
+  display: flex;
+  gap: 3rem;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+
+.loading-logo {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: var(--glow-strong);
+}
+
+.voice-assistant i {
+  animation: micPulse 2s ease-in-out infinite;
+}

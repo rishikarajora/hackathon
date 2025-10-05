@@ -1,0 +1,118 @@
+Build a futuristic hackathon management web platform called “DashInsightPro” with three interconnected dashboards and a dark, tech-inspired theme.
+
+Make it in HTML, CSS, and JavaScript (vanilla) only — fully frontend, working in Replit free mode.
+Focus on aesthetic visuals, smooth animations, and essential working interactivity, while other features may be mentioned with placeholders or UI cards (not fully functional).
+
+🌌 General Theme & Layout
+
+Color palette: Ocean teal (#0fffc1) + navy blue (#011627) with glowing neon accents and glassmorphism cards.
+
+Font: Poppins or Inter, clean and modern.
+
+Layout:
+
+Unified top navbar with title “DashInsightPro”, role selector, and a glowing logo.
+
+Left sidebar with icons for Home, Events, Admin, and Settings.
+
+Center area changes dynamically between dashboards.
+
+Smooth page transitions and hover animations using CSS.
+
+🧭 DASHBOARD 1: Smart Gateway (Participant Dashboard)
+
+Goal: Entry point for users — overview of upcoming hackathons, recommendations, and XP progress.
+
+✅ Working / Key Features:
+
+Interactive cards showing hackathons (data fetched from a local data.json).
+
+Search bar + tag filters (e.g., AI, Web3, Sustainability).
+
+XP tracker bar (stored in localStorage).
+
+Animated 3D rotating globe (CSS animation only).
+
+Announcements ticker (auto-scroll text).
+
+✨ Display-Only / Mentioned Features (Non-functional but shown):
+
+“AI Voice Search” mic icon (non-functional placeholder).
+
+“AI Recommendations” section with static cards.
+
+“Gamified Missions” section with locked badges visuals.
+
+🌐 DASHBOARD 2: Smart Discovery Center (Events Dashboard)
+
+Goal: Explore events, find teams, and track progress.
+
+✅ Working / Key Features:
+
+Dynamic filter system (domain, location, mode).
+
+Event cards with “Register” buttons (popup modal appears).
+
+Carousel for “Past Winners” (CSS/JS sliding).
+
+Skill tracker cards — user can select their skills and see matching events.
+
+QR code generator (actual working) for event pass using a JS QR library.
+
+✨ Display-Only / Mentioned Features:
+
+“Teammate Finder” (shows mock profile cards).
+
+“Virtual Badges” (just glowing badge icons).
+
+“Event Chat” (chat UI dummy layout, no backend).
+
+“AI Venue Recommender” (static suggestion box).
+
+🧠 DASHBOARD 3: Organizer Control Center (Admin Dashboard)
+
+Goal: Manage hackathon events, analytics, and communication.
+
+✅ Working / Key Features:
+
+Form to create and display new events (stored locally).
+
+Real-time analytics with working JS charts (use Chart.js).
+
+Dynamic status tracker (Pending, Ongoing, Completed).
+
+Email announcement modal (form UI only, no backend).
+
+Smart resource allocator (dropdown-based UI).
+
+✨ Display-Only / Mentioned Features:
+
+“AI Draft Assistant” (text area with example prompt).
+
+“Mentor Matching Algorithm” (mock table layout).
+
+“Emergency Help Mode” (red glowing button, static).
+
+“Gamified Organizer Badges” (badges with hover effects).
+
+🔗 CROSS-DASHBOARD FEATURES
+
+✅ Working / Core Interactivity:
+
+Unified login/signup modal with role selector (Participant/Admin).
+
+Global dark/light theme toggle (stores preference in localStorage).
+
+Notification dropdown (static messages).
+
+Smooth transitions between dashboards (JS DOM switching).
+
+Persistent data management (localStorage).
+
+✨ Shown but Non-functional:
+
+Floating voice assistant icon (mic animation only).
+
+Global search (search UI present, partial functionality).
+
+Animated loading screen with project logo.
